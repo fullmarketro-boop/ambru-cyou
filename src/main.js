@@ -30,11 +30,12 @@ gsap.registerPlugin(ScrollTrigger)
 // leave content invisible.
 document.documentElement.classList.add('js')
 
-// Honour the OS setting, but allow ?motion=on to force it during QA. Headless
-// and CI browsers report reduce=true by default, which silently disables every
-// motion path and makes "is the animation working?" impossible to answer.
-const forceMotion = new URLSearchParams(location.search).get('motion') === 'on'
-const reduced = !forceMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+// Motion is ON by default (same as ?motion=on): video background + GSAP stay
+// active. Opt out with ?motion=off. The OS reduced-motion setting alone must
+// not strip the header film on production.
+const motionParam = new URLSearchParams(location.search).get('motion')
+const reduced = motionParam === 'off'
+if (!reduced) document.documentElement.classList.add('motion')
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 

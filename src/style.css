@@ -597,10 +597,15 @@ h1,h2,.pull p{perspective:900px;transform-style:preserve-3d}
   .timeline li,.facts--stack li{grid-template-columns:1fr;gap:6px}
 }
 
-/* ---- reduced motion: same design, simply still ------------ */
+/* ---- reduced motion: OS setting only if JS did not enable .motion */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
-    transition-duration:.01ms!important;scroll-behavior:auto!important}
-  [data-mask],[data-wipe]>*{clip-path:none!important}
-  [data-fade]{opacity:1!important}
+  html:not(.motion) *,
+  html:not(.motion) *::before,
+  html:not(.motion) *::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important
+  }
+  html:not(.motion) [data-mask],
+  html:not(.motion) [data-wipe]>*{clip-path:none!important}
+  html:not(.motion) [data-fade]{opacity:1!important}
 }
