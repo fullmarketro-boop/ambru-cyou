@@ -341,15 +341,20 @@ if (!reduced) {
     })
   }
 
-  /* items inside these three sections arrive one after another, not together */
+  /* items inside these three sections arrive one after another, not together.
+     Do not tween opacity here: these nodes also have [data-fade] and a scrubbed
+     tilt on `y`, and the conflict was leaving panels stuck at 8–60% opacity
+     (readable locally after a lucky scroll, washed out on production). */
   $$('#problem .grid, .steps, .band__points').forEach(group => {
     const kids = $$(':scope > .block, :scope > li, :scope > div', group)
     if (kids.length < 2) return
     gsap.from(kids, {
-      y: 42, opacity: 0, duration: 0.8, stagger: 0.11, ease: 'expo.out', immediateRender: false,
+      y: 42, duration: 0.8, stagger: 0.11, ease: 'expo.out', immediateRender: false,
       scrollTrigger: { trigger: group, start: 'top 84%', once: true }
     })
   })
+  // Hard-guarantee the problem trio stays fully opaque after any prior tween.
+  gsap.set('#problem .block', { opacity: 1 })
 
   /* pointer depth on the images, not just the panels */
   $$('.about__fig, .band figure').forEach(fig => {
