@@ -586,6 +586,19 @@ h1,h2,.pull p{perspective:900px;transform-style:preserve-3d}
   .hero__copy{grid-template-columns:1fr;padding-block:8px 76px;margin-top:-8vh}
   .hero .lede{max-width:none}
 
+  /* Object legend: open from the top-left over the headline, not bottom-right */
+  .stage-hint{
+    left:var(--gut);right:auto;top:14px;bottom:auto;
+  }
+  .stage-list{
+    left:var(--gut);right:auto;
+    top:calc(46vh - 10vh); /* sits on / over “Two decades…” */
+    bottom:auto;
+    width:min(calc(100% - var(--gut)*2),340px);
+    max-width:none;
+    z-index:5;
+  }
+
   .strip__list{grid-template-columns:1fr 1fr}
   .strip__list li{padding:24px 0 24px 20px;border-left:1px solid var(--hair)}
   .strip__list li:nth-child(odd){border-left:0;padding-left:0}
