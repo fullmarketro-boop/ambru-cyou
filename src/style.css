@@ -541,6 +541,18 @@ h1,h2,.pull p{perspective:900px;transform-style:preserve-3d}
   transition:transform .7s var(--ease),color .5s var(--ease);pointer-events:none}
 .block:hover .block__n{transform:translate(-8px,-10px);color:rgba(31,166,160,.16)}
 
+/* Problem trio: opaque panels so body copy stays readable over the film */
+#problem .block{
+  padding:28px 26px 32px;
+  background:rgba(11,31,42,.94);
+  border:1px solid rgba(232,238,241,.18);
+  backdrop-filter:blur(10px);
+}
+#problem .block h3{color:var(--white);position:relative;z-index:1}
+#problem .block p{color:rgba(232,238,241,.92);position:relative;z-index:1}
+#problem .sec__head h2{color:var(--white)}
+#problem .sec__head .sub{color:rgba(232,238,241,.78)}
+
 /* ---- micro-interaction affordances ------------------------- */
 .block,.offer{transition:transform .5s var(--ease)}
 .caps li{position:relative;overflow:hidden}
