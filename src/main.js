@@ -1,5 +1,5 @@
 /* ============================================================
-   ambru.pro - Direction A "Control Room"
+   ambru.cyou - Direction A "Control Room"
 
    Motion is a support layer. The content layer never animates
    relative to its background. Reveals are differentiated by
@@ -476,7 +476,7 @@ function wire (selector, url, label) {
       e.preventDefault()
       const cta = $('#book')
       lenis ? lenis.scrollTo(cta, { offset: -78 }) : cta.scrollIntoView({ behavior: 'smooth' })
-      console.warn(`[ambru.pro] No ${label} URL set - see BOOKING_URL / PROPOSAL_URL in src/main.js`)
+      console.warn(`[ambru.cyou] No ${label} URL set - see BOOKING_URL / PROPOSAL_URL in src/main.js`)
     })
   })
 }
@@ -505,7 +505,7 @@ if (import.meta.env.DEV) {
   if (!PROPOSAL_URL) missing.push('PROPOSAL_URL - "Request a proposal"')
   if (document.querySelector('.todo')) missing.push('placeholders still in the page')
   if (missing.length) {
-    console.warn('%c[ambru.pro] Launch blockers', 'color:#1FA6A0;font-weight:600')
+    console.warn('%c[ambru.cyou] Launch blockers', 'color:#1FA6A0;font-weight:600')
     missing.forEach(m => console.warn('  - ' + m))
   }
 }

@@ -1,4 +1,4 @@
-# Brand Kit — ambru.pro
+# Brand Kit — ambru.cyou
 
 > Personal expert brand for Ambru Cosmin Claudiu.
 > Version 1.2 — created 2026-08-06, updated 2026-08-08. Language: English (primary market: Romanian & EU businesses).
@@ -9,12 +9,12 @@
 
 ## 1. Brand Name
 
-**ambru.pro**
+**ambru.cyou**
 
-- Written lowercase in all brand applications: `ambru.pro`
+- Written lowercase in all brand applications: `ambru.cyou`
 - Full legal/professional name behind the brand: **Ambru Cosmin Claudiu**
 - Short form for conversational use: **Ambru**
-- The `.pro` is part of the name, never dropped. It is not just a domain — it is the promise: *professional, proven, practical.*
+- The `.cyou` is part of the name, never dropped. It is not just a domain — it is the promise: *professional, proven, practical.*
 
 **Naming rationale:** the surname *Ambru* sits one letter away from **amber** — a material that captures something living, holds it in perfect clarity, and keeps it valuable for a very long time. That is the entire brand in one word: capturing 20 years of real market experience and making it clear, usable and durable for the people who hire it. Amber becomes the visual anchor of the whole system.
 
@@ -57,7 +57,7 @@ Cross-cutting deliverable used in offers 1, 2 and 4: **Clarity Boards** — AI-b
 
 **Positioning statement:**
 
-> For entrepreneurs and companies who know AI matters but do not know where it fits in their actual work, **ambru.pro** is the practical bridge between 20 years of hands-on marketing execution and today's AI tooling. Unlike AI trainers who have only ever taught AI, and unlike traditional marketing consultants who are still catching up, Ambru has been building, selling and measuring in the market since 2006 — and now rebuilds those same processes to run with AI agents.
+> For entrepreneurs and companies who know AI matters but do not know where it fits in their actual work, **ambru.cyou** is the practical bridge between 20 years of hands-on marketing execution and today's AI tooling. Unlike AI trainers who have only ever taught AI, and unlike traditional marketing consultants who are still catching up, Ambru has been building, selling and measuring in the market since 2006 — and now rebuilds those same processes to run with AI agents.
 
 **Category:** senior marketing & AI-operations advisor / trainer / coach.
 **Not:** an agency, an AI hype speaker, a course factory, a freelancer marketplace profile.
@@ -241,7 +241,7 @@ Every rule in the stylesheet uses one of these tokens. Loose pixel values are wh
 
 ### Primary: the wordmark
 
-`ambru.pro` set in **Space Grotesk SemiBold, all lowercase, -0.03em tracking.**
+`ambru.cyou` set in **Space Grotesk SemiBold, all lowercase, -0.03em tracking.**
 
 - `ambru` in **Bone** `#F6F4F0` on dark, or **Ink** `#0E1116` on light
 - the `.` (dot) in **Amber Signal** `#F5A623` — the single point of color, and the brand's smallest reusable asset
@@ -268,7 +268,7 @@ Wordmark, then a 1px `#252C37` vertical rule, then `Ambru Cosmin Claudiu` in Jet
 
 ## 10. Product / Service Description
 
-**ambru.pro is the professional home of Ambru Cosmin Claudiu — a marketing specialist, accredited trainer and coach who helps businesses and their people work faster, cheaper and clearer using AI.**
+**ambru.cyou is the professional home of Ambru Cosmin Claudiu — a marketing specialist, accredited trainer and coach who helps businesses and their people work faster, cheaper and clearer using AI.**
 
 The work splits into four things:
 
@@ -517,7 +517,7 @@ Talking head intercut with screen recordings of real workflows and Clarity Board
 Cut from real workshop footage: room, participants, whiteboard, laughter, a moment of realization. Music low and warm, ducked hard under any speech. This is the corporate sales asset.
 
 **4 — Short-form series (20–40s, vertical 9:16)**
-One practical idea per clip — a workflow to delegate to an AI agent, a market research shortcut, a conversion fix. Hook in the first 1.5 seconds. Large mono captions in Bone with amber keyword highlights. Consistent end frame: amber dot, `ambru.pro`.
+One practical idea per clip — a workflow to delegate to an AI agent, a market research shortcut, a conversion fix. Hook in the first 1.5 seconds. Large mono captions in Bone with amber keyword highlights. Consistent end frame: amber dot, `ambru.cyou`.
 
 **5 — Testimonial format (30–45s)**
 Client speaking, softly lit, seated. One question only: *what changed?* No script. Cut to the single strongest sentence and hold the number on screen in mono amber.
@@ -527,7 +527,7 @@ Client speaking, softly lit, seated. One question only: *what changed?* No scrip
 - Titles use the same type system: Space Grotesk headlines, JetBrains Mono labels.
 - Color grade matches the photography exactly — warm highlights, cool deep shadows.
 - Audio: lavalier or shotgun mic, treated room. Bad audio destroys authority faster than bad picture.
-- Every video ends on the same end card: amber dot, `ambru.pro`, one CTA line.
+- Every video ends on the same end card: amber dot, `ambru.cyou`, one CTA line.
 - Autoplay on the site is muted, poster-framed, and never blocks reading.
 
 ---
@@ -569,7 +569,7 @@ Client speaking, softly lit, seated. One question only: *what changed?* No scrip
 - Every page answers one clear question in the first 60 words, in a form an AI engine can quote directly.
 - FAQ blocks written as complete, standalone, factual answers.
 - Structured data: `Person` (with `alumniOf`, `affiliation` → West University of Timișoara, `hasCredential`, `knowsAbout`), `Service`, `FAQPage`, `Article`.
-- Entity consistency everywhere: **Ambru Cosmin Claudiu**, **ambru.pro**, **West University of Timișoara**, Timișoara, marketing, AI adoption, coaching, training. Same spelling across the site, LinkedIn and every external profile — entity consistency is what AI engines use to build confidence in a person. The university is a high-authority entity: linking your name to it consistently is one of the cheapest credibility signals available for both SEO and AI search.
+- Entity consistency everywhere: **Ambru Cosmin Claudiu**, **ambru.cyou**, **West University of Timișoara**, Timișoara, marketing, AI adoption, coaching, training. Same spelling across the site, LinkedIn and every external profile — entity consistency is what AI engines use to build confidence in a person. The university is a high-authority entity: linking your name to it consistently is one of the cheapest credibility signals available for both SEO and AI search.
 - Descriptive alt text on every image; transcripts published for every video.
 
 **Trust content that must exist before launch**

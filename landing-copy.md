@@ -1,4 +1,4 @@
-# Landing Page Copy — ambru.pro
+# Landing Page Copy — ambru.cyou
 
 > Source of truth: `brand-kit.md` (v1.1), Section 14 (structure) and Section 17 (voice).
 > **This is finished copy, ready to place.** The build step must use this text verbatim rather than improvising.
@@ -12,7 +12,7 @@
 
 | Element | Text |
 |---|---|
-| Logo | `ambru.pro` (wordmark, amber dot) |
+| Logo | `ambru.cyou` (wordmark, amber dot) |
 | Link 1 | Work with me |
 | Link 2 | Corporate |
 | Link 3 | About |
@@ -457,7 +457,7 @@ I will tell you in the first ten minutes.
 
 ## 14 — Footer
 
-**Signature lockup:** `ambru.pro` · 1px rule · `AMBRU COSMIN CLAUDIU` (mono, uppercase, Ash)
+**Signature lockup:** `ambru.cyou` · 1px rule · `AMBRU COSMIN CLAUDIU` (mono, uppercase, Ash)
 
 **Column 1 — Work with me**
 ```

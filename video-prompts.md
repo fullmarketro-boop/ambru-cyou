@@ -1,4 +1,4 @@
-# Motion Pack — ambru.pro
+# Motion Pack — ambru.cyou
 
 > Source of truth: `brand-kit.md` (v1.1). Assets: `image-prompts.md`.
 > **Decision: the site ships with no background video.** Ambient motion is produced in CSS over the still photography.

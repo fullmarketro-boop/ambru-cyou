@@ -1,4 +1,4 @@
-# ambru.pro
+# ambru.cyou
 
 Landing page for **Ambru Cosmin Claudiu** — marketing specialist, accredited trainer and coach.
 

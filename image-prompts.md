@@ -1,4 +1,4 @@
-# Image Pack — ambru.pro
+# Image Pack — ambru.cyou
 
 > Source of truth: `brand-kit.md` (v1.1).
 > **Status: the image set is delivered and locked.** Five masters exist in this folder.
