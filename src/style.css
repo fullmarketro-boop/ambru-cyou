@@ -591,6 +591,39 @@ h1,h2,.pull p{perspective:900px;transform-style:preserve-3d}
   .strip__list li:nth-child(odd){border-left:0;padding-left:0}
 
   .grid--3,.grid--2,.about,.proof,.band__inner{grid-template-columns:1fr}
+
+  /* Split sections were still 2-col on phones — copy crushed into ~48% width */
+  .split,.split--flip{
+    grid-template-columns:1fr;
+    gap:0;
+  }
+  .split__copy,.split--flip .split__copy{
+    max-width:none;
+    width:100%;
+    justify-self:stretch;
+    padding-inline:var(--gut);
+    padding-block:clamp(48px,10vw,72px);
+  }
+  .sec--split .bleed,
+  .band--split .bleed{
+    min-height:min(46vh,360px);
+    order:-1; /* image first so the section frames as a visual + copy block */
+  }
+  .bleed::after{
+    background:linear-gradient(180deg,rgba(11,31,42,.2) 0%,rgba(11,31,42,.55) 100%);
+  }
+  .band--split{
+    background:var(--mist);
+  }
+  .band--split .split__copy{
+    background:var(--mist);
+  }
+  .band h2{color:var(--ink)}
+  .band .sub,.band p,.band__points p{color:#3A464C}
+  .band h3{color:var(--ink)}
+  .band__points{max-width:none;gap:28px}
+  .band .bleed__tag{color:var(--mist)}
+
   .about__fig{order:-1;max-width:440px}
   .band figure{max-width:440px}
   .caps{grid-template-columns:1fr 1fr}
