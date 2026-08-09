@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\cosmi\\\\.cursor\\\\Web Design Claude Ai\\\\New Version 10K Web Design Claude\" -File | Select-Object Name, @{n='MB';e={[math]::Round\\($_.Length/1MB,2\\)}}, LastWriteTime | Sort-Object Name | Format-Table -AutoSize)",
+      "PowerShell($ff = Get-Command ffmpeg -ErrorAction SilentlyContinue; $fp = Get-Command ffprobe -ErrorAction SilentlyContinue; \"ffmpeg: $\\(if\\($ff\\){$ff.Source}else{'NOT FOUND'}\\)\"; \"ffprobe: $\\(if\\($fp\\){$fp.Source}else{'NOT FOUND'}\\)\")",
+      "mcp__visualize__show_widget"
+    ]
+  }
+}

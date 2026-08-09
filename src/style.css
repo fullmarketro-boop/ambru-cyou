@@ -1,0 +1,606 @@
+/* ============================================================
+   ambru.pro - Direction A "Control Room"
+   Calm, precise, cinematic. Few elements per screen.
+   Palette and typography from brand-kit.md.
+   ============================================================ */
+
+:root{
+  --ink:#0B1F2A;
+  --slate:#1F3A4A;
+  --teal:#1FA6A0;
+  --teal-dim:#17827D;
+  --mist:#E8EEF1;
+  --graphite:#2A2E32;
+  --fog:#9AA6AD;
+  --white:#FFFFFF;
+  --copper:#C47A4A;
+
+  --hair:rgba(232,238,241,.14);
+  --hair-dark:rgba(11,31,42,.14);
+
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Sora','Helvetica Neue',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+
+  /* The hero display size is bound to the copy column, not to the viewport:
+     the 3D object takes the right 58%, so the headline lives in ~34rem.
+     At 86px it wrapped to six lines. The object carries the drama here;
+     the type stays composed. */
+  --t-display:clamp(36px,3.9vw,60px);
+  --t-h2:clamp(30px,4vw,52px);
+  --t-h3:clamp(19px,1.5vw,22px);
+  --t-lede:clamp(18px,1.35vw,21px);
+  --t-body:17px;
+  --t-small:15px;
+  --t-micro:13px;
+  --t-label:11px;
+
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --dur:400ms;
+
+  --wrap:1240px;
+  --gut:clamp(22px,5vw,64px);
+  --sec-y:clamp(72px,8.4vw,132px);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--mist);
+  font-family:var(--sans);font-size:var(--t-body);font-weight:400;line-height:1.7;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+/* height:auto is mandatory - the width/height attributes that keep CLS at 0
+   would otherwise pin every image to its intrinsic pixel height */
+img,picture{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em}
+h1{font-size:var(--t-display);line-height:1.04}
+h2{font-size:var(--t-h2);line-height:1.1}
+h1 em,h2 em{font-style:italic;color:var(--teal)}
+h3{font-family:var(--sans);font-weight:600;font-size:var(--t-h3);line-height:1.35;margin:0;
+  letter-spacing:-.01em;color:var(--white)}
+h4{font-family:var(--sans);font-weight:600;font-size:var(--t-small);margin:0;color:var(--white)}
+
+.label{font-family:var(--mono);font-size:var(--t-label);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--fog);margin:0;line-height:1.4}
+.lede{font-size:var(--t-lede);line-height:1.6;color:var(--mist)}
+.sub{font-size:var(--t-lede);line-height:1.6;color:var(--fog);margin-top:22px;max-width:52ch}
+.micro{font-size:var(--t-micro);line-height:1.6;color:var(--fog);max-width:42ch;margin-top:24px}
+.prose p{color:var(--fog);max-width:58ch;margin-top:22px}
+.prose p:first-child{margin-top:0}
+
+.wrap{width:min(100% - var(--gut)*2,var(--wrap));margin-inline:auto}
+.sec{padding-block:var(--sec-y)}
+.sec__head{max-width:56ch;margin-bottom:clamp(52px,6vw,88px)}
+.sec__cta{margin-top:clamp(52px,6vw,80px)}
+.divider{border:0;height:1px;background:var(--hair);margin:0}
+
+.sr,.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus{position:fixed;top:12px;left:12px;width:auto;height:auto;clip:auto;
+  background:var(--teal);color:var(--ink);padding:12px 18px;z-index:100}
+:where(a,button,input,summary):focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+/* ---- buttons ---------------------------------------------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--sans);font-size:var(--t-small);font-weight:500;line-height:1;
+  padding:17px 30px;border:1px solid transparent;cursor:pointer;border-radius:2px;
+  transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.btn--teal{background:var(--teal);color:var(--ink);font-weight:600}
+.btn--teal:hover{background:var(--teal-dim)}
+.btn--ghost{background:transparent;border-color:var(--hair);color:var(--mist)}
+.btn--ghost:hover{border-color:var(--fog)}
+.btn--lg{padding:20px 40px;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.actions--center{justify-content:center}
+
+.link{display:inline-block;margin-top:26px;color:var(--teal);font-weight:500;font-size:var(--t-small);
+  border-bottom:1px solid rgba(31,166,160,.3);padding-bottom:3px;
+  transition:border-color var(--dur) var(--ease)}
+.link:hover{border-bottom-color:var(--teal)}
+
+.todo{font-family:var(--mono);font-size:var(--t-label);color:var(--copper);
+  border:1px dashed rgba(196,122,74,.5);padding:3px 9px;display:inline-block}
+
+/* ---- nav -------------------------------------------------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;
+  transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.nav.is-stuck{background:rgba(11,31,42,.88);backdrop-filter:blur(16px);border-bottom-color:var(--hair)}
+.nav__inner{display:flex;align-items:center;gap:32px;height:78px}
+.logo{font-family:var(--sans);font-weight:600;font-size:19px;letter-spacing:-.02em;color:var(--white)}
+.logo__dot{color:var(--teal)}
+.nav__links{display:flex;gap:30px;margin-left:auto;font-size:var(--t-small);color:var(--fog)}
+.nav__links a:hover{color:var(--white)}
+.nav__cta{padding:12px 22px;font-size:14px}
+/* one teal CTA per viewport - only fills once the hero CTA has left */
+.nav__cta.is-primary{background:var(--teal);border-color:var(--teal);color:var(--ink);font-weight:600}
+.nav__toggle{display:none;margin-left:auto;background:none;border:0;cursor:pointer;font:inherit;
+  min-width:44px;min-height:44px;padding:12px 11px}
+.nav__toggle span{display:block;width:22px;height:1.5px;background:var(--mist);margin:5px 0;
+  transition:transform var(--dur) var(--ease)}
+.nav__toggle[aria-expanded="true"] span:first-child{transform:translateY(6.5px) rotate(45deg)}
+.nav__toggle[aria-expanded="true"] span:last-child{transform:translateY(-6.5px) rotate(-45deg)}
+.nav__mobile{display:none;flex-direction:column;padding:4px var(--gut) 24px;
+  background:var(--ink);border-bottom:1px solid var(--hair)}
+.nav__mobile a{padding:16px 0;color:var(--fog);border-bottom:1px solid var(--hair)}
+
+/* ---- hero: the 3D object is the whole right side ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden}
+.hero__stage{position:absolute;inset:0 0 0 42%;z-index:0}
+.hero__stage canvas{width:100%;height:100%;display:block}
+/* The veil only has to protect the text edge. It used to run to 60% and swallow
+   the object sitting at the centre of the stage. */
+.hero__stage::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--ink) 0%,rgba(11,31,42,.62) 12%,transparent 30%)}
+/* Padding here sets the hero's height, so it has to stay tight: any taller than
+   the viewport and the 3D object centres below the fold. */
+/* pointer-events:none because this column spans the full wrap width and was
+   swallowing every click aimed at the object behind it. Transparent is not
+   the same as click-through. */
+.hero__copy{position:relative;z-index:1;pointer-events:none;
+  width:min(100% - var(--gut)*2,var(--wrap));margin-inline:auto;
+  display:grid;grid-template-columns:min(100%,34rem);padding-block:118px 56px}
+.hero__copy a,.hero__copy button{pointer-events:auto}
+.hero h1{margin-top:20px}
+.hero .lede{margin-top:22px;max-width:30ch}
+.hero .actions{margin-top:30px}
+.hero .micro{margin-top:20px}
+
+/* ---- credibility strip ------------------------------------ */
+.strip{border-block:1px solid var(--hair)}
+.strip__list{display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.strip__list li{display:flex;flex-direction:column;gap:8px;padding:34px 0 34px 26px;
+  border-left:1px solid var(--hair)}
+.strip__list li:first-child{border-left:0;padding-left:0}
+.strip__list b{font-family:var(--mono);font-size:clamp(18px,1.6vw,22px);font-weight:500;color:var(--copper)}
+.strip__list span{font-size:var(--t-micro);color:var(--fog)}
+
+/* ---- generous grids, no card boxes ------------------------ */
+.grid{display:grid;gap:clamp(32px,3.4vw,56px)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--2{grid-template-columns:repeat(2,1fr);gap:clamp(40px,4.4vw,72px)}
+.block h3{margin-bottom:16px}
+.block p{color:var(--fog);max-width:44ch}
+.offer .label{margin-bottom:20px}
+.offer h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,32px);
+  line-height:1.2;letter-spacing:-.015em;max-width:20ch;color:var(--mist)}
+.ticks{margin-top:26px;display:grid;gap:13px}
+.ticks li{position:relative;padding-left:24px;color:var(--fog);font-size:var(--t-small)}
+.ticks li::before{content:'';position:absolute;left:0;top:.72em;width:9px;height:1px;background:var(--teal)}
+
+/* ---- how it works ----------------------------------------- */
+.steps{display:grid;gap:clamp(44px,5vw,72px);max-width:60ch}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}
+.steps__n{font-family:var(--mono);font-size:var(--t-micro);color:var(--teal);padding-top:6px;
+  min-width:28px}
+.steps p{color:var(--fog);margin-top:12px}
+
+/* ---- image plate ------------------------------------------ */
+.plate{position:relative;overflow:hidden;isolation:isolate}
+.plate__media{position:absolute;inset:0;z-index:0}
+.plate__img{width:100%;height:100%;object-fit:cover;
+  animation:plate-drift 44s var(--ease) infinite alternate}
+@keyframes plate-drift{from{transform:scale(1)}to{transform:scale(1.05)}}
+.plate__scrim{position:absolute;inset:0;background:
+  linear-gradient(90deg,var(--ink) 2%,rgba(11,31,42,.86) 44%,rgba(11,31,42,.4) 100%)}
+.plate__scrim--center{background:radial-gradient(74% 94% at 50% 50%,rgba(11,31,42,.74) 0%,var(--ink) 96%)}
+.plate__content{position:relative;z-index:1}
+.plate__copy{max-width:50ch;padding-block:var(--sec-y)}
+.plate__copy p{color:var(--fog);margin-top:22px}
+.facts{margin-top:44px;display:grid;gap:0}
+.facts div{display:grid;grid-template-columns:130px 1fr;gap:24px;padding-block:20px;
+  border-top:1px solid var(--hair)}
+.facts dt{font-family:var(--mono);font-size:var(--t-label);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--teal)}
+.facts dd{margin:0;color:var(--fog);font-size:var(--t-small)}
+
+.cta{padding-block:clamp(96px,11vw,164px);display:grid;justify-items:center;text-align:center}
+/* Full-bleed images that break the container and run to the screen edge.
+   They carry the section instead of sitting beside it as a thumbnail. */
+.bleed{position:relative;overflow:hidden;min-height:min(78vh,720px)}
+.bleed picture,.bleed img{position:absolute;inset:0;width:100%;height:100%}
+.bleed img{object-fit:cover;will-change:transform}
+/* No negative margins: 50vw inside a grid column resolves against the column,
+   not the page, and blew the layout out by 284px. The split section below runs
+   edge to edge on its own instead. */
+.bleed--left img{object-position:38% 32%}
+.bleed--right img{object-position:50% 40%}
+
+/* A section that runs the full viewport width: image to the screen edge on one
+   side, copy in a padded column on the other. */
+.split{display:grid;grid-template-columns:52fr 48fr;align-items:center;
+  gap:clamp(32px,4vw,72px);width:100%}
+.split--flip{grid-template-columns:48fr 52fr}
+.split__copy{padding-inline:clamp(22px,5vw,72px);max-width:640px}
+.split--flip .split__copy{justify-self:end}
+.sec--split{padding-block:0;overflow:hidden}
+.sec--split .bleed{min-height:min(92vh,860px)}
+.band--split{padding-block:0;overflow:hidden}
+.band--split .bleed{min-height:min(88vh,820px)}
+.band--split .split__copy{padding-block:clamp(56px,7vw,96px)}
+.sec--split .split__copy{padding-block:clamp(56px,7vw,96px)}
+.bleed::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(11,31,42,.5) 0%,transparent 42%,rgba(11,31,42,.45) 100%)}
+.bleed__tag{position:absolute;left:clamp(20px,4vw,44px);bottom:clamp(20px,3vw,36px);z-index:2;
+  font-family:var(--mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mist);display:flex;align-items:center;gap:12px}
+.bleed__tag::before{content:'';width:26px;height:1px;background:var(--teal)}
+.band .bleed__tag{color:var(--ink)}
+
+.proof__fig{margin-top:clamp(48px,6vw,80px)}
+.proof__fig .fig-frame{aspect-ratio:21/9}
+
+/* a slow teal breath behind the final button - the only pulse on the page */
+.cta .actions{position:relative}
+.cta .actions::before{content:'';position:absolute;left:50%;top:50%;width:340px;height:340px;
+  margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(31,166,160,.3) 0%,transparent 66%);
+  animation:breathe 6.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.86);opacity:.5}50%{transform:scale(1.12);opacity:.95}}
+
+/* footer links get a drawn underline instead of a colour swap */
+.foot__col a{position:relative;display:inline-block}
+.foot__col a::after{content:'';position:absolute;left:0;bottom:-2px;width:100%;height:1px;
+  background:var(--teal);transform:scaleX(0);transform-origin:right;
+  transition:transform .42s var(--ease)}
+.foot__col a:hover::after{transform:scaleX(1);transform-origin:left}
+
+.cta .sub{text-align:center;margin-inline:auto}
+.cta .micro{text-align:center;margin-inline:auto;max-width:48ch}
+
+/* ---- about: the portrait is the light moment -------------- */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(44px,6vw,96px);align-items:center}
+.about__fig img{filter:saturate(.92)}
+.timeline{display:grid}
+.timeline li{display:grid;grid-template-columns:92px 1fr;gap:24px;padding-block:22px;
+  border-top:1px solid var(--hair)}
+.timeline b{font-family:var(--mono);font-weight:500;color:var(--copper);font-size:var(--t-small)}
+.timeline p{color:var(--fog);font-size:var(--t-small)}
+.creds{display:grid;gap:22px;margin-top:clamp(48px,6vw,80px);max-width:60ch}
+.creds p{color:var(--fog);font-size:var(--t-small)}
+.creds b{color:var(--white);font-weight:500}
+.pull{margin:clamp(56px,6vw,92px) 0;text-align:center}
+.pull p{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.8vw,50px);
+  line-height:1.15;letter-spacing:-.02em;color:var(--white)}
+
+/* ---- capabilities ----------------------------------------- */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(40px,5vw,64px)}
+.caps li{font-size:var(--t-small);color:var(--fog);padding:18px 20px 18px 0;
+  border-top:1px solid var(--hair);transition:color var(--dur) var(--ease)}
+.caps li:hover{color:var(--white)}
+
+/* ---- proof ------------------------------------------------ */
+.proof{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(44px,6vw,88px);align-items:start}
+.facts--stack li{display:grid;grid-template-columns:80px 1fr;gap:24px;padding-block:24px;
+  border-top:1px solid var(--hair)}
+.facts--stack b{font-family:var(--mono);font-size:21px;font-weight:500;color:var(--copper)}
+.facts--stack span{color:var(--fog);font-size:var(--t-small)}
+
+/* ---- corporate band: the one light section ---------------- */
+.band{background:var(--mist);color:var(--graphite);padding-block:var(--sec-y)}
+.band h2{color:var(--ink)}
+.band h2 em{color:var(--teal-dim)}
+.band h3{color:var(--ink)}
+.band .label{color:#5C6B73}
+.band .sub,.band p{color:#4A585F}
+.band__inner{display:grid;grid-template-columns:1fr 42%;gap:clamp(44px,6vw,88px);align-items:center}
+.band__points{margin-top:clamp(44px,5vw,68px);display:grid;gap:34px;max-width:52ch}
+.band__points p{margin-top:10px;font-size:var(--t-small)}
+.band__formats{margin-top:44px;color:var(--teal-dim)}
+.band figcaption{font-family:var(--mono);font-size:var(--t-label);letter-spacing:.2em;
+  text-transform:uppercase;color:#5C6B73;margin-top:16px}
+
+/* ---- faq -------------------------------------------------- */
+.faq{margin-top:clamp(48px,6vw,76px);border-top:1px solid var(--hair)}
+.faq details{border-bottom:1px solid var(--hair)}
+.faq summary{list-style:none;cursor:pointer;padding:30px 56px 30px 0;position:relative;
+  font-family:var(--sans);font-weight:500;font-size:clamp(17px,1.4vw,19px);color:var(--white)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'';position:absolute;right:8px;top:50%;width:14px;height:1px;background:var(--fog)}
+.faq summary::before{content:'';position:absolute;right:14.5px;top:calc(50% - 7px);width:1px;height:15px;
+  background:var(--fog);transition:transform var(--dur) var(--ease)}
+.faq details[open] summary::before{transform:scaleY(0)}
+.faq details p{color:var(--fog);max-width:62ch;padding-bottom:32px}
+
+/* ---- footer ----------------------------------------------- */
+.foot{border-top:1px solid var(--hair);padding-top:clamp(64px,8vw,104px)}
+.foot__inner{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:clamp(26px,3vw,44px)}
+.foot__brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap;align-content:start}
+.foot__rule{width:1px;height:18px;background:var(--hair)}
+.foot__name{font-family:var(--mono);font-size:var(--t-label);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--fog)}
+.foot__col{display:grid;gap:12px;align-content:start;font-size:var(--t-small);color:var(--fog)}
+.foot__col h4{margin-bottom:6px}
+.foot__col a:hover{color:var(--white)}
+.signup{display:grid;gap:11px;margin-top:4px}
+.signup input{background:transparent;border:1px solid var(--hair);padding:14px;
+  color:var(--mist);font:inherit;font-size:var(--t-small);border-radius:2px}
+.signup input::placeholder{color:rgba(154,166,173,.65)}
+.signup__msg{font-size:var(--t-micro);color:var(--teal);min-height:1.2em}
+.foot__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
+  margin-top:clamp(56px,7vw,88px);padding-block:28px;border-top:1px solid var(--hair);
+  font-size:var(--t-micro);color:var(--fog)}
+
+/* ---- motion primitives ------------------------------------ */
+/* Hidden states are scoped to .js, which main.js adds on boot. If the bundle
+   fails to load or a tween never fires, the page renders fully visible instead
+   of blank. Content must never depend on JavaScript to become readable. */
+.js [data-mask]{clip-path:inset(0 0 104% 0)}
+.js [data-fade]{opacity:0}
+.js [data-wipe]>*{clip-path:inset(0 0 100% 0)}
+
+/* ---- fixed cinematic background ---------------------------- */
+.bgv{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--ink)}
+.bgv__v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  opacity:0;transform:scale(1.06);filter:saturate(.62) contrast(1.06) brightness(1.12);
+  transition:opacity 1.2s var(--ease)}
+.bgv__v.is-on{opacity:1}
+/* The film has to actually read. The previous tint sat at 82-95% and, with the
+   section washes on top, buried it under ~97% ink. Readability is handled
+   locally, behind the copy, not by drowning the whole frame. */
+.bgv__tint{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(11,31,42,.46) 0%,rgba(11,31,42,.4) 45%,rgba(11,31,42,.52) 100%)}
+.bgv__grain{position:absolute;inset:-50%;opacity:.16;pointer-events:none;
+  background-image:radial-gradient(rgba(232,238,241,.5) .5px,transparent .5px);
+  background-size:3px 3px;animation:grain 7s steps(6) infinite}
+@keyframes grain{
+  0%,100%{transform:translate(0,0)}   20%{transform:translate(-2%,1%)}
+  40%{transform:translate(1%,-2%)}    60%{transform:translate(-1%,2%)}
+  80%{transform:translate(2%,1%)}
+}
+body>*:not(.bgv){position:relative;z-index:1}
+
+/* Sections stay transparent; the scrim rides behind the text column only, so
+   the film keeps running either side of the copy. */
+.sec{background:transparent}
+.sec .wrap{position:relative}
+.sec .wrap::before{content:'';position:absolute;inset:-6% -8%;z-index:-1;pointer-events:none;
+  background:radial-gradient(72% 62% at 34% 50%,rgba(11,31,42,.9) 0%,rgba(11,31,42,.72) 46%,transparent 82%)}
+.strip{background:rgba(11,31,42,.72);backdrop-filter:blur(6px)}
+.foot{background:rgba(11,31,42,.86);backdrop-filter:blur(6px)}
+.band{position:relative;z-index:1}
+
+/* ---- custom cursor ----------------------------------------- */
+.cursor{position:fixed;top:0;left:0;z-index:90;pointer-events:none;
+  width:34px;height:34px;margin:-17px 0 0 -17px;opacity:0;
+  transition:opacity .3s var(--ease)}
+.cursor i{display:block;width:100%;height:100%;border-radius:50%;
+  border:1px solid rgba(31,166,160,.7);
+  transition:transform .32s var(--ease),background .32s var(--ease),border-color .32s var(--ease)}
+.cursor.is-on{opacity:1}
+.cursor.is-hot i{transform:scale(1.7);background:rgba(31,166,160,.14);border-color:var(--teal)}
+.ripple{position:fixed;z-index:89;pointer-events:none;width:180px;height:180px;
+  margin:-90px 0 0 -90px;border-radius:50%;border:1px solid var(--teal)}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+/* ---- air: the copy is the same, the room around it is not --- */
+.prose p,.block p,.creds p,.band__points p{line-height:1.85}
+.prose p{margin-top:30px;max-width:62ch}
+.block p{margin-top:18px}
+.sec__head{margin-bottom:clamp(64px,7vw,116px)}
+.grid{gap:clamp(48px,5.4vw,92px)}
+.grid--2{gap:clamp(56px,6.4vw,104px)}
+.block h3,.offer h3{margin-bottom:20px}
+
+/* A key phrase lifted out of the copy, so a long read has a landmark */
+.mark{display:block;font-family:var(--serif);font-style:italic;
+  font-size:clamp(21px,2.1vw,30px);line-height:1.35;color:var(--white);
+  margin:34px 0;padding-left:26px;border-left:1px solid var(--teal);max-width:38ch}
+
+/* ---- images become full-bleed moments ---------------------- */
+.plate{min-height:100svh;display:grid;align-items:center}
+.plate__copy{padding-block:clamp(80px,9vw,140px)}
+/* Images get a decided crop and a frame, instead of whatever the grid column
+   happened to leave. object-position is set per image so no one loses their head. */
+.fig-frame{position:relative;overflow:hidden;border:1px solid rgba(232,238,241,.13);
+  background:rgba(11,31,42,.5)}
+.fig-frame img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+.fig-frame::before{content:'';position:absolute;inset:16px;z-index:2;pointer-events:none;
+  border:1px solid rgba(31,166,160,.3)}
+.fig-frame::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  box-shadow:inset 0 -90px 90px -50px rgba(11,31,42,.95), inset 0 0 60px rgba(11,31,42,.35)}
+.fig-portrait{aspect-ratio:4/5}
+.fig-wide{aspect-ratio:3/2}
+.fig-square{aspect-ratio:1/1}
+/* the subject stands left of centre in the portrait, and the group sits low
+   in the training shot - these two values are the whole difference between
+   a considered crop and a beheading */
+.fig-portrait img{object-position:36% 34%}
+.fig-wide img{object-position:50% 42%}
+figure figcaption{display:flex;align-items:center;gap:12px}
+figure figcaption::before{content:'';width:26px;height:1px;background:var(--teal)}
+
+/* ---- the object's legend, revealed when it opens ----------- */
+.stage-hint{position:absolute;right:6%;bottom:9%;z-index:2;
+  font-family:var(--mono);font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--fog);margin:0;transition:opacity .5s var(--ease)}
+.stage-hint::before{content:'';display:inline-block;width:22px;height:1px;background:var(--teal);
+  vertical-align:middle;margin-right:12px}
+.stage-hint.is-gone{opacity:0}
+/* Sat over the wireframe shells at near-zero opacity and could not be read.
+   It is a legend, so it gets a solid panel, not a suggestion of one. */
+/* An author display value beats the UA rule behind [hidden], so the panel was
+   live and eating clicks meant for the object from the moment the page loaded. */
+.stage-list[hidden]{display:none}
+/* Sits low-right, clear of the object's centre, so the object stays clickable
+   while the legend is open. */
+.stage-list{position:absolute;right:3%;bottom:7%;z-index:3;
+  display:grid;gap:0;max-width:340px;opacity:0;visibility:hidden;
+  background:rgba(8,23,32,.93);backdrop-filter:blur(18px) saturate(1.2);
+  border:1px solid rgba(31,166,160,.28);border-radius:3px;
+  padding:8px clamp(20px,2vw,28px) 18px;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.85);
+  /* rows stay interactive, the panel itself lets clicks through so the object
+     can still be clicked shut behind it */
+  pointer-events:none}
+.stage-list li{pointer-events:auto}
+.stage-list li{display:grid;grid-template-columns:34px 1fr;gap:0 14px;
+  padding:15px 0;border-top:1px solid rgba(232,238,241,.12);cursor:default;
+  transition:border-color .35s var(--ease)}
+.stage-list li:first-child{border-top:0}
+.stage-list li:hover{border-color:var(--teal)}
+.stage-list b{font-family:var(--mono);font-size:var(--t-label);color:var(--teal);grid-row:span 2}
+.stage-list span{font-family:var(--sans);font-weight:600;font-size:var(--t-small);color:var(--white)}
+.stage-list i{font-style:normal;font-size:var(--t-micro);color:var(--fog);margin-top:3px}
+
+/* ---- secondary 3D objects: 3D runs through the page -------- */
+.stage-side{position:absolute;top:0;right:-4%;width:46%;height:100%;z-index:0;
+  pointer-events:none;opacity:.85}
+.stage-centre{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.7}
+.stage-side canvas,.stage-centre canvas{width:100%;height:100%;display:block}
+
+/* ---- sections tilt in space as they pass ------------------- */
+.sec,.plate,.band{perspective:1600px}
+.tilt3d{transform-style:preserve-3d;will-change:transform}
+
+/* ---- 3D type: headings stand up out of the page ------------ */
+h1,h2,.pull p{perspective:900px;transform-style:preserve-3d}
+.word{display:inline-block;transform-origin:50% 100%;will-change:transform,opacity}
+.word em{font-style:italic;color:var(--teal)}
+.plate .word em{color:var(--teal-glow)}
+.band .word em{color:var(--teal-dim)}
+
+/* ---- glass panels: the content floats over the film -------- */
+.block,.offer,.panel{
+  background:linear-gradient(155deg,rgba(232,238,241,.075) 0%,rgba(232,238,241,.028) 100%);
+  backdrop-filter:blur(16px) saturate(1.15);
+  border:1px solid rgba(232,238,241,.11);
+  border-radius:3px;
+  padding:clamp(28px,2.8vw,44px);
+  box-shadow:0 1px 0 rgba(232,238,241,.06) inset, 0 24px 60px -30px rgba(0,0,0,.7);
+  transform-style:preserve-3d}
+.block:hover,.offer:hover{border-color:rgba(31,166,160,.34)}
+.block h3,.offer h3,.block p,.offer p,.offer .label,.ticks{transform:translateZ(28px)}
+.offer .link{transform:translateZ(38px)}
+
+/* the section scrim is no longer needed where a panel already carries the copy */
+.sec:has(.block) .wrap::before,.sec:has(.offer) .wrap::before{opacity:.35}
+
+.facts,.timeline,.facts--stack,.faq,.steps{
+  background:linear-gradient(155deg,rgba(232,238,241,.05) 0%,rgba(232,238,241,.02) 100%);
+  backdrop-filter:blur(14px);border:1px solid rgba(232,238,241,.09);
+  border-radius:3px;padding:clamp(22px,2.4vw,38px)}
+.faq{margin-top:clamp(48px,6vw,76px)}
+.steps{max-width:none}
+
+/* ---- capabilities become a running line -------------------- */
+.caps-marquee{overflow:hidden;max-width:100%;margin-top:clamp(40px,5vw,64px);
+  border-block:1px solid rgba(232,238,241,.12);padding-block:26px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.caps-marquee ul{display:flex;gap:0;width:max-content;animation:marquee 46s linear infinite}
+.caps-marquee li{font-family:var(--serif);font-size:clamp(22px,2.4vw,34px);color:var(--fog);
+  padding-inline:26px;white-space:nowrap;border:0;transition:color .4s var(--ease)}
+.caps-marquee li::after{content:'·';color:var(--teal);margin-left:26px}
+.caps-marquee:hover ul{animation-play-state:paused}
+.caps-marquee li:hover{color:var(--white)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---- spotlight: a teal wash that tracks the cursor ---------
+   Applied to every content item that used to sit inert: the problem
+   blocks, the offers, the three steps, the corporate points. */
+.spot{position:relative;isolation:isolate}
+.spot::before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;pointer-events:none;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),
+    rgba(31,166,160,.17) 0%,rgba(31,166,160,.06) 38%,transparent 68%);
+  transition:opacity .45s var(--ease)}
+.spot:hover::before{opacity:1}
+
+/* ---- the three steps ---------------------------------------- */
+.steps{position:relative}
+.steps li{padding:26px 24px 26px 0;border-top:1px solid rgba(232,238,241,.12);
+  transition:padding-left .5s var(--ease)}
+.steps li:first-child{border-top:0}
+.steps li:hover{padding-left:18px}
+.steps__n{transition:color .4s var(--ease),transform .5s var(--ease);display:inline-block}
+.steps li:hover .steps__n{color:var(--white);transform:scale(1.35)}
+.steps li h3{transition:color .4s var(--ease)}
+.steps li:hover h3{color:var(--teal)}
+/* a rail that fills as the section is read */
+.steps__rail{position:absolute;left:-22px;top:0;bottom:0;width:1px;
+  background:rgba(232,238,241,.12)}
+.steps__rail i{position:absolute;inset:0 0 auto;height:0;background:var(--teal);display:block}
+
+/* ---- corporate points --------------------------------------- */
+.band__points div{padding:24px 20px 24px 0;border-top:1px solid rgba(11,31,42,.14);
+  transition:padding-left .5s var(--ease)}
+.band__points div:first-child{border-top:0}
+.band__points div:hover{padding-left:18px}
+.band__points h3{position:relative;transition:color .4s var(--ease)}
+.band__points div:hover h3{color:var(--teal-dim)}
+.band .spot::before{background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),
+  rgba(31,166,160,.14) 0%,transparent 66%)}
+
+/* ---- problem blocks get a ghost index ----------------------- */
+.block{position:relative;overflow:hidden}
+.block__n{position:absolute;right:-6px;bottom:-26px;z-index:0;
+  font-family:var(--serif);font-size:110px;line-height:1;color:rgba(232,238,241,.055);
+  transition:transform .7s var(--ease),color .5s var(--ease);pointer-events:none}
+.block:hover .block__n{transform:translate(-8px,-10px);color:rgba(31,166,160,.16)}
+
+/* ---- micro-interaction affordances ------------------------- */
+.block,.offer{transition:transform .5s var(--ease)}
+.caps li{position:relative;overflow:hidden}
+.caps li::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;
+  background:var(--teal);transform:scaleX(0);transform-origin:left;
+  transition:transform .45s var(--ease)}
+.caps li:hover::after{transform:scaleX(1)}
+.faq summary{transition:padding-left .4s var(--ease),color .4s var(--ease)}
+.faq details:not([open]) summary:hover{padding-left:12px;color:var(--teal)}
+.btn{will-change:transform}
+
+/* ============================================================
+   MOBILE - designed, not shrunk
+   The 3D stage becomes a band above the headline instead of a
+   half-screen; the portrait leads the about section; the
+   capability index goes to two columns.
+   ============================================================ */
+@media (max-width:1080px){
+  .foot__inner{grid-template-columns:1fr 1fr 1fr}
+  .caps{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:900px){
+  :root{--t-display:clamp(36px,9.6vw,54px);--t-h2:clamp(27px,7.2vw,38px)}
+
+  .nav__links,.nav__cta{display:none}
+  .nav__toggle{display:block}
+  .nav.is-open .nav__mobile{display:flex}
+
+  .hero{min-height:auto;display:block}
+  .hero__stage{position:relative;inset:auto;height:46vh;min-height:300px}
+  .hero__stage::after{background:linear-gradient(0deg,var(--ink) 2%,transparent 62%)}
+  .hero__copy{grid-template-columns:1fr;padding-block:8px 76px;margin-top:-8vh}
+  .hero .lede{max-width:none}
+
+  .strip__list{grid-template-columns:1fr 1fr}
+  .strip__list li{padding:24px 0 24px 20px;border-left:1px solid var(--hair)}
+  .strip__list li:nth-child(odd){border-left:0;padding-left:0}
+
+  .grid--3,.grid--2,.about,.proof,.band__inner{grid-template-columns:1fr}
+  .about__fig{order:-1;max-width:440px}
+  .band figure{max-width:440px}
+  .caps{grid-template-columns:1fr 1fr}
+  .facts div{grid-template-columns:1fr;gap:6px}
+  .plate__scrim{background:linear-gradient(0deg,var(--ink) 4%,rgba(11,31,42,.82) 64%,rgba(11,31,42,.6) 100%)}
+  .foot__inner{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:560px){
+  .caps{grid-template-columns:1fr}
+  .foot__inner{grid-template-columns:1fr}
+  .actions{width:100%}
+  .actions .btn{flex:1 1 auto}
+  .timeline li,.facts--stack li{grid-template-columns:1fr;gap:6px}
+}
+
+/* ---- reduced motion: same design, simply still ------------ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+  [data-mask],[data-wipe]>*{clip-path:none!important}
+  [data-fade]{opacity:1!important}
+}
