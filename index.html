@@ -463,9 +463,11 @@
     <div class="foot__col">
       <h4>Get the notes</h4>
       <p>Practical notes on AI in real marketing workflows. Two a month.</p>
-      <form class="signup" novalidate>
+      <form class="signup" action="https://formsubmit.co/fullmarket.ro@gmail.com" method="POST" novalidate>
         <label class="sr" for="email">Your email</label>
         <input id="email" name="email" type="email" placeholder="Your email" autocomplete="email" required>
+        <!-- honeypot: real users never see or fill this field -->
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <button class="btn btn--ghost" type="submit">Get the notes</button>
         <p class="signup__msg" role="status" aria-live="polite"></p>
       </form>

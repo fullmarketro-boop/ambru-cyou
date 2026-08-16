@@ -483,17 +483,45 @@ function wire (selector, url, label) {
 wire('[data-book]', BOOKING_URL, 'booking')
 wire('[data-proposal]', PROPOSAL_URL, 'proposal')
 
-/* ---- signup (front-end only until a provider is chosen) ---- */
-$('.signup')?.addEventListener('submit', e => {
+/* ---- signup (delivered by FormSubmit to the form's action email) ---- */
+$('.signup')?.addEventListener('submit', async e => {
   e.preventDefault()
+  const form = e.currentTarget
   const input = $('#email')
   const msg = $('.signup__msg')
+  const btn = form.querySelector('button[type="submit"]')
   if (!input.checkValidity() || !input.value.includes('@')) {
     msg.textContent = 'That email does not look right.'
     input.focus()
     return
   }
-  msg.textContent = 'Not connected yet - add your email provider endpoint.'
+  // FormSubmit's AJAX endpoint keeps the visitor on the page.
+  const endpoint = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/')
+  btn.disabled = true
+  msg.textContent = 'Sending…'
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        email: input.value,
+        _honey: form.querySelector('[name="_honey"]')?.value ?? '',
+        _subject: 'New signup on ambru.cyou',
+        _template: 'table',
+        _captcha: 'false'
+      })
+    })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const data = await res.json()
+    if (String(data.success) !== 'true') throw new Error(data.message || 'rejected')
+    form.reset()
+    msg.textContent = 'Thanks - you are on the list.'
+  } catch (err) {
+    console.warn('[ambru.cyou] signup failed', err)
+    msg.textContent = 'Something went wrong - please email contact@ambru.cyou instead.'
+  } finally {
+    btn.disabled = false
+  }
 })
 
 const year = $('#year')
